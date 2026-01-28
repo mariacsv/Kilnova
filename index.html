@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ATS-focused CV matcher that analyzes job descriptions and recommends resume optimizations without fabricating qualifications">
+  <title>CV Matcher - ATS Resume Optimizer</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header__badge">✨ ATS-Powered Analysis</div>
+      <h1 class="header__title">CV Matcher</h1>
+      <p class="header__subtitle">
+        Optimize your resume for Applicant Tracking Systems. Get keyword insights and recommendations without fabricating skills.
+      </p>
+    </header>
+
+    <!-- Input Section -->
+    <section class="input-section">
+      <!-- CV Input -->
+      <div class="input-panel">
+        <div class="input-panel__header">
+          <span class="input-panel__icon">📄</span>
+          <h2 class="input-panel__title">Your CV</h2>
+        </div>
+        <textarea 
+          id="cvInput" 
+          class="input-panel__textarea"
+          placeholder="Paste your current CV or resume here...&#10;&#10;Include your work experience, skills, education, and achievements."
+        ></textarea>
+      </div>
+
+      <!-- Job Description Input -->
+      <div class="input-panel">
+        <div class="input-panel__header">
+          <span class="input-panel__icon">💼</span>
+          <h2 class="input-panel__title">Job Description</h2>
+        </div>
+        <textarea 
+          id="jobInput" 
+          class="input-panel__textarea"
+          placeholder="Paste the job description here...&#10;&#10;Include the full job posting with requirements, responsibilities, and qualifications."
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- Analyze Button -->
+    <div class="analyze-btn-container">
+      <button id="analyzeBtn" class="btn btn--primary btn--full">
+        <span class="btn__text">🔍 Analyze Match</span>
+      </button>
+    </div>
+
+    <!-- Results Section -->
+    <div id="results" class="results">
+      <!-- Match Score -->
+      <div class="score-card">
+        <div class="score-card__content">
+          <h3 class="score-card__title">ATS Match Score</h3>
+          <div id="scoreValue" class="score-card__value">0%</div>
+          <p class="score-card__label">Based on keyword coverage and relevance</p>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-bar__fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analysis Cards Grid -->
+      <div class="analysis-grid">
+        <!-- Matched Keywords Card -->
+        <div class="analysis-card">
+          <div class="analysis-card__header">
+            <span class="analysis-card__icon">✅</span>
+            <h3 class="analysis-card__title">Matched Keywords</h3>
+          </div>
+          <div id="matchedKeywords" class="analysis-card__content">
+            <div class="keywords-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Missing Keywords Card -->
+        <div class="analysis-card">
+          <div class="analysis-card__header">
+            <span class="analysis-card__icon">⚠️</span>
+            <h3 class="analysis-card__title">Missing Keywords</h3>
+          </div>
+          <div id="missingKeywords" class="analysis-card__content">
+            <div class="keywords-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistics Card -->
+        <div class="analysis-card">
+          <div class="analysis-card__header">
+            <span class="analysis-card__icon">📊</span>
+            <h3 class="analysis-card__title">Statistics</h3>
+          </div>
+          <div id="statistics" class="analysis-card__content">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommendations Section -->
+      <div class="recommendations">
+        <div class="recommendations__header">
+          <h3 class="recommendations__title">💡 Recommendations</h3>
+          <button id="copyBtn" class="btn btn--secondary">
+            <span class="btn__text">📋 Copy All</span>
+          </button>
+        </div>
+        <ul id="recommendationsList" class="recommendations__list">
+          <!-- Dynamically populated -->
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
